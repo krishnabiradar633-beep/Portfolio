@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Biradar | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+  --bg-main: #f8fafc; /* Light gray background */
+  --bg-secondary: #ffffff;
+  --primary: #2563eb; /* Professional Blue */
+  --secondary: #f59e0b; /* Warm Amber */
+  --text-main: #1e293b; /* Dark text */
+  --text-muted: #64748b;
+  --transition: all 0.3s ease-in-out;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* --- NEW TOP NAVBAR --- */
+.top-navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: var(--bg-secondary);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-link {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+}
+
+/* --- MAIN CONTENT CONTAINER --- */
+.main-content {
+  max-width: 1100px;
+  margin: 100px auto 0; /* Push down below navbar */
+  padding: 0 20px;
+}
+
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 40px;
+  text-align: center;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* --- HERO REDESIGN --- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 70vh;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero-text h2 {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.profile-img-container {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+}
+
+.profile-img {
+  width: 300px;
+  height: 300px;
+  border-radius: 20px; /* Square with rounded corners instead of circle */
+  object-fit: cover;
+  box-shadow: 20px 20px 0px var(--secondary);
+  transition: var(--transition);
+}
+
+.profile-img:hover {
+  transform: translate(-5px, -5px);
+  box-shadow: 25px 25px 0px var(--primary);
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 2px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--primary);
+}
+
+.btn-secondary {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  border: 2px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* --- CARDS --- */
+.card {
+  background: var(--bg-secondary);
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: var(--transition);
+  border-top: 4px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-top: 4px solid var(--secondary);
+}
+
+.project-grid, .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.project-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.project-card h3 {
+  margin-bottom: 15px;
+}
+
+/* --- SKILLS --- */
+.skill-tag {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: var(--text-main);
+  margin: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.skill-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.skill-header i {
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* --- FORM --- */
+.modern-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.modern-form input,
+.modern-form textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modern-form input:focus,
+.modern-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.submit-btn {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: white;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 0;
+  background: var(--text-main);
+  color: white;
+  margin-top: 60px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-top: 40px;
+  }
+  .hero-buttons {
+      justify-content: center;
+  }
+  .profile-img {
+    width: 200px;
+    height: 200px;
+  }
+  .form-row {
+      flex-direction: column;
+  }
+  .nav-menu {
+      display: none; /* In a real app, add a hamburger menu here */
+  }
+}
+</style>
+</head>
+<body>
+
+    <nav class="top-navbar">
+        <a href="#" class="logo">KB.</a>
+        <div class="nav-menu">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#profiles" class="nav-link">Profiles</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Hi, I'm<br>Krishna Biradar</h1>
+                <h2>Software Developer & CSE Student</h2>
+                <p>
+                    I build clean, scalable, and impactful solutions using modern technologies. 
+                    Passionate about intelligent systems and solving real-world industrial challenges.
+                </p>
+                <div class="hero-buttons" style="margin-top: 30px; display: flex; gap: 15px;">
+                    <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="#contact" class="btn-secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="profile-img-container">
+                <img src="profile.jpeg" alt="Krishna Biradar" class="profile-img">
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 class="section-title">Professional Summary</h2>
+            <div class="card" style="text-align: center; font-size: 1.1rem;">
+                <p>I am a highly motivated Computer Science student at <strong>KLH University</strong> with a focus on Full-Stack Development and Embedded Systems. I have a strong analytical mindset and a proven track record of participating in technical datathons and building IoT-based hardware projects.</p>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title">Project Libraries</h2>
+            <div class="project-grid">
+                
+                <div class="project-card card" style="text-align: center;">
+                    <div class="project-icon"><i class="fab fa-html5" style="color: #e34c26;"></i></div>
+                    <h3>HTML Projects</h3>
+                    <p>Click below to view my structural web projects and semantic markup files.</p>
+                    <a href="html-projects.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Open Library</a>
+                </div>
+
+                <div class="project-card card" style="text-align: center;">
+                    <div class="project-icon"><i class="fab fa-css3-alt" style="color: #264de4;"></i></div>
+                    <h3>CSS Projects</h3>
+                    <p>A folder of responsive layouts, animations, and modern UI design experiments.</p>
+                    <a href="css-projects.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Open Library</a>
+                </div>
+
+                <div class="project-card card" style="text-align: center;">
+                    <div class="project-icon"><i class="fab fa-js" style="color: #f7df1e;"></i></div>
+                    <h3>JS Projects</h3>
+                    <p>JavaScript applications, DOM manipulation, and logic-based coding projects.</p>
+                    <a href="js-projects.html" class="btn-primary" style="display: inline-block; margin-top: 20px;">Open Library</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="profiles" class="section">
+            <h2 class="section-title">Coding Profiles</h2>
+            <div class="project-grid">
+                <div class="card" style="text-align: center;">
+                    <a href="https://www.hackerrank.com/" target="_blank" style="text-decoration: none; color: inherit;">
+                        <i class="fab fa-hackerrank" style="font-size: 2.5rem; color: #2ec866; margin-bottom: 15px;"></i>
+                        <h3>HackerRank</h3>
+                        <p>Problem Challenges</p>
+                    </a>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <a href="https://www.codechef.com/" target="_blank" style="text-decoration: none; color: inherit;">
+                        <i class="fas fa-code" style="font-size: 2.5rem; color: #5b4638; margin-bottom: 15px;"></i>
+                        <h3>CodeChef</h3>
+                        <p>Competitive Programming</p>
+                    </a>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <a href="https://github.com/" target="_blank" style="text-decoration: none; color: inherit;">
+                        <i class="fab fa-github" style="font-size: 2.5rem; color: #333; margin-bottom: 15px;"></i>
+                        <h3>GitHub</h3>
+                        <p>Open Source Contributions</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card card">
+                    <div class="skill-header">
+                        <i class="fas fa-terminal"></i>
+                        <h3>Programming</h3>
+                    </div>
+                    <div class="skill-tags-container">
+                        <span class="skill-tag">Java</span> 
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C</span> 
+                        <span class="skill-tag">C++</span>
+                    </div>
+                </div>
+                <div class="skill-card card">
+                    <div class="skill-header">
+                        <i class="fas fa-globe"></i>
+                        <h3>Web Technologies</h3>
+                    </div>
+                    <div class="skill-tags-container">
+                        <span class="skill-tag">HTML5</span> 
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Let's Connect</h2>
+            <div class="card" style="max-width: 700px; margin: auto;">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h3>Have a project in mind?</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">
+                        <i class="fas fa-envelope" style="color: var(--primary);"></i> Krishna.biradar@klh.edu.in <br>
+                        <i class="fas fa-phone" style="color: var(--primary); margin-top: 10px;"></i> +91 8186081107
+                    </p>
+                </div>
+
+                <form action="#" class="modern-form">
+                    <div class="form-row">
+                        <input type="text" placeholder="Name" required>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Tell me about your project..." rows="5"></textarea>
+                    <button type="submit" class="btn-primary submit-btn" style="width: 100%; border-radius: 8px;">
+                        Send Message <i class="fas fa-paper-plane" style="margin-left: 5px;"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Krishna Biradar | Built with passion 🚀</p>
+    </footer>
+
+</body>
+</html>

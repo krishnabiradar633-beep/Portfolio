@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Projects | Krishna Biradar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --css-accent: #264de4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 60px 10%;
+        }
+
+        .header { text-align: center; margin-bottom: 60px; }
+        .header h1 { font-size: 2.5rem; font-weight: 800; }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eef2f6;
+        }
+
+        .card:hover { transform: translateY(-10px); }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--css-accent);
+            margin-bottom: 20px;
+        }
+
+        .btn-view {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--css-accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="project.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+
+    <div class="header">
+        <h1>CSS Design Library</h1>
+        <p>Responsive layouts, animations, and modern styling experiments.</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <i class="fab fa-css3-alt"></i>
+            <h3>CSS Excercise</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Mastering flexible box module alignment.</p>
+            <a href="saareprojects/CSS-demo/index.html" target="_blank" class="btn-view">View Style</a>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-border-all"></i>
+            <h3>Animations</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Complex multi-column magazine layouts.</p>
+            <a href="saareprojects/animition/ani3.html" target="_blank" class="btn-view">View Style</a>
+        </div>
+        
+        <div class="card">
+            <i class="fas fa-border-all"></i>
+            <h3>Cards</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Complex multi-column magazine layouts.</p>
+            <a href="saareprojects/card1/index.html" target="_blank" class="btn-view">View Style</a>
+        </div>
+        
+        <div class="card">
+            <i class="fas fa-border-all"></i>
+            <h3>Styling Demo</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Complex multi-column magazine layouts.</p>
+            <a href="saareprojects/StylingDemo/index.html" target="_blank" class="btn-view">View Style</a>
+        </div>
+    </div>
+
+</body>
+</html>
